@@ -279,5 +279,24 @@ var CHECKOUT = {
   });
 })();
 </script>
+<script>
+// Carrusel automático: avanza solo cada 2,5 s, para al tocarlo y vuelve a empezar al final
+(function(){
+  var c=document.querySelector(".car"); if(!c) return;
+  var pausa=false, t;
+  function paso(){
+    if(pausa) return;
+    var imgs=c.querySelectorAll("img"); if(!imgs.length) return;
+    var w=imgs[0].getBoundingClientRect().width+16;
+    if(c.scrollLeft+c.clientWidth>=c.scrollWidth-5){ c.scrollTo({left:0,behavior:"smooth"}); }
+    else { c.scrollBy({left:w,behavior:"smooth"}); }
+  }
+  function reanudar(){ clearTimeout(t); pausa=true; t=setTimeout(function(){pausa=false;},4000); }
+  ["touchstart","mousedown","wheel"].forEach(function(e){ c.addEventListener(e,reanudar,{passive:true}); });
+  c.addEventListener("mouseenter",function(){pausa=true;});
+  c.addEventListener("mouseleave",function(){pausa=false;});
+  setInterval(paso,2500);
+})();
+</script>
 </body>
 </html>
