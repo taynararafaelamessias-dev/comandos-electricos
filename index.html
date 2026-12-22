@@ -15,7 +15,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1683379336660399&ev=PageView&noscript=1"/></noscript>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;color:#13213a;background:#fff;line-height:1.5}
+body{font-family:system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;color:#13213a;background:#fff;line-height:1.5;overflow-x:hidden}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .top{background:#13213a;color:#fff;text-align:center;font-size:14px;padding:9px 12px;font-weight:600}
@@ -45,8 +45,12 @@ h2 span{color:#E0701B}
 .card p{color:#3c4a62;font-size:15.5px}
 .ic{font-size:26px;display:block;margin-bottom:6px}
 .grey{background:#f4f6f9}
-.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
-.car img{height:420px;width:auto;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.15);scroll-snap-align:center;flex:0 0 auto;background:#fff}
+.car{overflow:hidden;width:100vw;position:relative;left:50%;margin-left:-50vw;padding:6px 0 18px}
+.car .track{display:flex;gap:18px;width:max-content;animation:escalera 60s linear infinite}
+.car:hover .track,.car.pausa .track{animation-play-state:paused}
+.car img{height:546px;width:auto;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.15);flex:0 0 auto;background:#fff}
+@keyframes escalera{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.car .track{animation-duration:180s}}
 .hint{text-align:center;font-size:13px;color:#8a94a3}
 .parts{display:grid;grid-template-columns:1fr;gap:14px}
 .part{border-radius:14px;padding:18px;color:#fff}
@@ -91,7 +95,7 @@ footer p{max-width:760px;margin:6px auto}
  h1{font-size:46px}.hero .grid{grid-template-columns:1fr 1.05fr}.btn{margin-left:0}
  .cards{grid-template-columns:repeat(2,1fr)}.parts{grid-template-columns:repeat(2,1fr)}.bon{grid-template-columns:repeat(2,1fr)}
  .plans{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(3,1fr)}.circ{columns:2}
- .car img{height:520px}
+ .car img{height:676px}
 }
 </style>
 </head>
@@ -129,8 +133,8 @@ footer p{max-width:760px;margin:6px auto}
 <section class="grey">
  <div class="wrap">
   <h2>Mira <span>por dentro</span></h2>
-  <p class="lead">Páginas reales de la guía. Desliza para ver más.</p>
-  <div class="car">
+  <p class="lead">Páginas reales de la guía.</p>
+  <div class="car"><div class="track">
    <img src="img/pag_5.webp" alt="Qué tienes delante" loading="lazy">
    <img src="img/pag_93.webp" alt="Esquemas estrella-triángulo" loading="lazy">
    <img src="img/pag_92.webp" alt="Arranque estrella-triángulo" loading="lazy">
@@ -141,8 +145,8 @@ footer p{max-width:760px;margin:6px auto}
    <img src="img/pag_25.webp" alt="Caja de bornes" loading="lazy">
    <img src="img/pag_8.webp" alt="Fuerza y mando" loading="lazy">
    <img src="img/pag_170.webp" alt="5 reglas de oro" loading="lazy">
-  </div>
-  <p class="hint">← desliza →</p>
+  </div></div>
+  
  </div>
 </section>
 
@@ -280,22 +284,14 @@ var CHECKOUT = {
 })();
 </script>
 <script>
-// Carrusel automático: avanza solo cada 2,5 s, para al tocarlo y vuelve a empezar al final
+// Carrusel "escalera mecánica": las páginas pasan solas de forma continua; se pausa al tocar o al pasar el ratón
 (function(){
-  var c=document.querySelector(".car"); if(!c) return;
-  var pausa=false, t;
-  function paso(){
-    if(pausa) return;
-    var imgs=c.querySelectorAll("img"); if(!imgs.length) return;
-    var w=imgs[0].getBoundingClientRect().width+16;
-    if(c.scrollLeft+c.clientWidth>=c.scrollWidth-5){ c.scrollTo({left:0,behavior:"smooth"}); }
-    else { c.scrollBy({left:w,behavior:"smooth"}); }
-  }
-  function reanudar(){ clearTimeout(t); pausa=true; t=setTimeout(function(){pausa=false;},4000); }
-  ["touchstart","mousedown","wheel"].forEach(function(e){ c.addEventListener(e,reanudar,{passive:true}); });
-  c.addEventListener("mouseenter",function(){pausa=true;});
-  c.addEventListener("mouseleave",function(){pausa=false;});
-  setInterval(paso,2500);
+  var c=document.querySelector(".car"), t=c&&c.querySelector(".track"); if(!t) return;
+  t.querySelectorAll("img").forEach(function(im){ im.removeAttribute("loading"); });
+  t.innerHTML += t.innerHTML;
+  t.querySelectorAll("img").forEach(function(im,i){ if(i>=10){ im.setAttribute("aria-hidden","true"); im.alt=""; } });
+  c.addEventListener("touchstart",function(){c.classList.add("pausa");},{passive:true});
+  c.addEventListener("touchend",function(){setTimeout(function(){c.classList.remove("pausa");},1500);},{passive:true});
 })();
 </script>
 </body>
