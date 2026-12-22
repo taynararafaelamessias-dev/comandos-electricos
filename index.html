@@ -49,6 +49,25 @@ h2 span{color:#E0701B}
 .car .track{display:flex;gap:18px;width:max-content;animation:escalera 60s linear infinite}
 .car:hover .track,.car.pausa .track{animation-play-state:paused}
 .car img{height:546px;width:auto;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.15);flex:0 0 auto;background:#fff}
+.pk{border:2px solid #e3e7ee;border-radius:18px;padding:26px 22px;background:#fff;position:relative;max-width:760px;margin:26px auto 14px}
+.pk-best{border-color:#1fa34a;box-shadow:0 10px 30px rgba(31,163,74,.18);margin-top:40px}
+.pk .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#1fa34a;color:#fff;font-weight:800;font-size:13px;padding:5px 14px;border-radius:20px;white-space:nowrap}
+.pk-t{font-size:28px;text-align:center;font-weight:900}
+.pk-q{font-weight:800;margin-top:10px}
+.pk-l{list-style:none;margin:8px 0 4px}
+.pk-l li{padding:8px 0 8px 28px;position:relative;font-size:16.5px;border-bottom:1px solid #f0f2f5}
+.pk-l li:before{content:"✓";position:absolute;left:2px;color:#1fa34a;font-weight:900}
+.car-s img{height:400px}
+.cmp{max-width:860px;margin:22px auto 0;border:2px solid #e3e7ee;border-radius:18px;overflow:hidden;background:#fff}
+.cmp-r{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;border-bottom:1px solid #eef1f5}
+.cmp-r>div{padding:14px 10px;font-size:17px}
+.cmp-r>div:not(:first-child){text-align:center}
+.cmp-h>div{font-size:17px;font-weight:800}.cmp-h b{font-size:21px;font-weight:900;white-space:nowrap}.cmp-r>div:first-child{font-size:15.5px}
+.cmp .cb{background:#eefaf2}
+.cmp .si{color:#1fa34a;font-size:28px;font-weight:900}
+.cmp .no{color:#c0392b;font-size:26px;font-weight:900}
+.cmp-b{border-bottom:0}.cmp-b .btn{font-size:14px;padding:14px 8px;margin:6px 0}
+@media(min-width:860px){.car-s img{height:500px}.cmp-r>div,.cmp-r>div:first-child{font-size:19px}.cmp-h b{font-size:28px}.cmp-b .btn{font-size:17px}}
 @keyframes escalera{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.car .track{animation-duration:180s}}
 .hint{text-align:center;font-size:13px;color:#8a94a3}
@@ -203,22 +222,87 @@ footer p{max-width:760px;margin:6px auto}
 
 <section class="grey" id="planes">
  <div class="wrap">
-  <h2>Elige tu <span>plan</span></h2>
+  <h2>Elige tu <span>paquete</span></h2>
   <p class="lead">Pago único. Recibes el acceso en tu correo al momento.</p>
-  <div class="plans">
-   <div class="plan">
-    <h3>Básico</h3>
-    <div class="price">9,99 €<small> pago único</small></div>
-    <ul><li>Guía completa en PDF (173 páginas)</li><li>24 circuitos y 48 esquemas</li><li>20 averías por síntoma</li><li>Parte de seguridad</li><li class="no">Sin bonus</li></ul>
-    <a class="btn btn2 cta" data-plan="basico" href="#">Quiero el Básico</a>
-   </div>
-   <div class="plan best">
-    <span class="tag">Más completo</span>
-    <h3>Completo</h3>
-    <div class="price">12,99 €<small> pago único</small></div>
-    <ul><li>Guía completa en PDF (173 páginas)</li><li>24 circuitos y 48 esquemas</li><li>20 averías por síntoma</li><li>Bonus 1 · Tabla de motores 400 V</li><li>Bonus 2 · Checklist de montaje</li><li>Bonus 3 · Plantilla de presupuesto</li><li>Bonus 4 · Glosario España ↔ Latinoamérica</li></ul>
-    <a class="btn cta" data-plan="completo" href="#">Quiero el Completo</a>
-   </div>
+
+  <div class="pk">
+   <h3 class="pk-t">Paquete Básico</h3>
+   <div class="price">9,99 €<small> pago único</small></div>
+   <p class="pk-q">Qué recibes:</p>
+   <ul class="pk-l">
+    <li>Guía en PDF «Comandos Eléctricos de la A a la Z · Edición España» (173 páginas)</li>
+    <li>24 circuitos monofásicos y trifásicos con 48 esquemas de fuerza y mando</li>
+    <li>20 averías por síntoma, con recorrido de diagnóstico y medidas</li>
+    <li>Parte de seguridad: 5 reglas de oro y checklist</li>
+   </ul>
+   <a class="btn btn2 cta" data-plan="basico" href="#">Comprar el Básico · 9,99 €</a>
+  </div>
+ </div>
+ <div class="car car-s"><div class="track">
+   <img src="img/pag_5.webp" alt="Qué tienes delante">
+   <img src="img/pag_93.webp" alt="Esquemas estrella-triángulo">
+   <img src="img/pag_92.webp" alt="Arranque estrella-triángulo">
+   <img src="img/pag_95.webp" alt="Diagnóstico">
+   <img src="img/pag_130.webp" alt="Avería: el motor no arranca">
+   <img src="img/pag_131.webp" alt="Medidas y causas">
+   <img src="img/pag_15.webp" alt="Contactor">
+   <img src="img/pag_25.webp" alt="Caja de bornes">
+   <img src="img/pag_8.webp" alt="Fuerza y mando">
+   <img src="img/pag_170.webp" alt="5 reglas de oro">
+  </div></div>
+
+ <div class="wrap">
+  <div class="pk pk-best">
+   <span class="tag">Más completo</span>
+   <h3 class="pk-t">Paquete Completo</h3>
+   <div class="price">12,99 €<small> pago único</small></div>
+   <p class="pk-q">Qué recibes:</p>
+   <ul class="pk-l">
+    <li>Todo lo del Paquete Básico (guía de 173 páginas)</li>
+    <li>Bonus 1 · Tabla de Selección de Motores 400 V</li>
+    <li>Bonus 2 · Checklist de Montaje y Puesta en Marcha</li>
+    <li>Bonus 3 · Plantilla de Presupuesto (hoja de cálculo)</li>
+    <li>Bonus 4 · Glosario España ↔ Latinoamérica</li>
+   </ul>
+   <a class="btn cta" data-plan="completo" href="#">Comprar el Completo · 12,99 €</a>
+  </div>
+ </div>
+ <div class="car car-s"><div class="track">
+   <img src="img/bpag_b1-1.webp" alt="Bonus 1 · Tabla de motores">
+   <img src="img/pag_5.webp" alt="Qué tienes delante">
+   <img src="img/bpag_b1-2.webp" alt="Bonus 1 · Tabla de motores">
+   <img src="img/pag_93.webp" alt="Esquemas estrella-triángulo">
+   <img src="img/bpag_b2-1.webp" alt="Bonus 2 · Checklist">
+   <img src="img/pag_92.webp" alt="Arranque estrella-triángulo">
+   <img src="img/bpag_b2-2.webp" alt="Bonus 2 · Checklist">
+   <img src="img/pag_95.webp" alt="Diagnóstico">
+   <img src="img/bpag_b3-1.webp" alt="Bonus 3 · Plantilla de presupuesto">
+   <img src="img/pag_130.webp" alt="Avería: el motor no arranca">
+   <img src="img/bpag_b4-1.webp" alt="Bonus 4 · Glosario">
+   <img src="img/pag_131.webp" alt="Medidas y causas">
+   <img src="img/bpag_b4-2.webp" alt="Bonus 4 · Glosario">
+   <img src="img/pag_15.webp" alt="Contactor">
+   <img src="img/pag_25.webp" alt="Caja de bornes">
+   <img src="img/pag_8.webp" alt="Fuerza y mando">
+   <img src="img/pag_170.webp" alt="5 reglas de oro">
+  </div></div>
+</section>
+
+<section id="comparar">
+ <div class="wrap">
+  <h2>Básico <span>o</span> Completo: <span>las diferencias</span></h2>
+  <p class="lead">La guía es la misma en los dos. El Completo suma 4 bonus por 3 € más.</p>
+  <div class="cmp">
+   <div class="cmp-r cmp-h"><div></div><div>Básico<br><b>9,99 €</b></div><div class="cb">Completo<br><b>12,99 €</b></div></div>
+   <div class="cmp-r"><div>Guía de 173 páginas</div><div class="si">✓</div><div class="si cb">✓</div></div>
+   <div class="cmp-r"><div>24 circuitos y 48 esquemas</div><div class="si">✓</div><div class="si cb">✓</div></div>
+   <div class="cmp-r"><div>20 averías por síntoma</div><div class="si">✓</div><div class="si cb">✓</div></div>
+   <div class="cmp-r"><div>Parte de seguridad</div><div class="si">✓</div><div class="si cb">✓</div></div>
+   <div class="cmp-r"><div>Bonus 1 · Tabla de motores 400 V</div><div class="no">✗</div><div class="si cb">✓</div></div>
+   <div class="cmp-r"><div>Bonus 2 · Checklist de montaje</div><div class="no">✗</div><div class="si cb">✓</div></div>
+   <div class="cmp-r"><div>Bonus 3 · Plantilla de presupuesto</div><div class="no">✗</div><div class="si cb">✓</div></div>
+   <div class="cmp-r"><div>Bonus 4 · Glosario España ↔ Latinoamérica</div><div class="no">✗</div><div class="si cb">✓</div></div>
+   <div class="cmp-r cmp-b"><div></div><div><a class="btn btn2 cta" data-plan="basico" href="#">Comprar Básico</a></div><div class="cb"><a class="btn cta" data-plan="completo" href="#">Comprar Completo</a></div></div>
   </div>
  </div>
 </section>
@@ -286,12 +370,16 @@ var CHECKOUT = {
 <script>
 // Carrusel "escalera mecánica": las páginas pasan solas de forma continua; se pausa al tocar o al pasar el ratón
 (function(){
-  var c=document.querySelector(".car"), t=c&&c.querySelector(".track"); if(!t) return;
+  document.querySelectorAll(".car").forEach(function(c){
+  var t=c.querySelector(".track"); if(!t) return;
+  var n=t.querySelectorAll("img").length;
   t.querySelectorAll("img").forEach(function(im){ im.removeAttribute("loading"); });
   t.innerHTML += t.innerHTML;
-  t.querySelectorAll("img").forEach(function(im,i){ if(i>=10){ im.setAttribute("aria-hidden","true"); im.alt=""; } });
+  t.querySelectorAll("img").forEach(function(im,i){ if(i>=n){ im.setAttribute("aria-hidden","true"); im.alt=""; } });
+  t.style.animationDuration=(n*6)+"s";
   c.addEventListener("touchstart",function(){c.classList.add("pausa");},{passive:true});
   c.addEventListener("touchend",function(){setTimeout(function(){c.classList.remove("pausa");},1500);},{passive:true});
+  });
 })();
 </script>
 </body>
